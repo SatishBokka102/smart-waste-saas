@@ -1,0 +1,25 @@
+$ cd /workspace/dashboard
+$ pnpm run lint && pnpm run build
+
+
+> react-template@0.0.0 lint /workspace/dashboard
+> eslint ./src --quiet
+
+
+> react-template@0.0.0 build /workspace/dashboard
+> vite build
+
+vite v5.4.19 building for production...
+transforming...
+✓ 837 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.29 kB
+dist/assets/index-D6KKsh0O.css   18.65 kB │ gzip:   4.06 kB
+dist/assets/index-DaVhmpdT.js   592.75 kB │ gzip: 166.56 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.61s

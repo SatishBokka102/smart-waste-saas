@@ -1,0 +1,254 @@
+import React, { useState } from 'react';
+
+const MarketplacePage = ({ user }) => {
+  const [activeTab, setActiveTab] = useState('browse');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+
+  // Mock marketplace data
+  const marketplaceItems = [
+    {
+      id: 1,
+      title: 'Vintage Hardcover Books Collection',
+      category: 'Books',
+      price: 25,
+      type: 'sale',
+      condition: 'Good',
+      location: 'Downtown',
+      image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=200&fit=crop',
+      seller: 'BookLover123',
+      description: 'Collection of classic literature books in good condition.',
+      ecoPoints: 15
+    },
+    {
+      id: 2,
+      title: 'Working Laptop - Dell Inspiron',
+      category: 'Electronics',
+      price: 200,
+      type: 'sale',
+      condition: 'Fair',
+      location: 'Midtown',
+      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop',
+      seller: 'TechSaver',
+      description: 'Functional laptop, some wear but works perfectly for basic tasks.',
+      ecoPoints: 50
+    },
+    {
+      id: 3,
+      title: 'Plastic Storage Containers Set',
+      category: 'Household',
+      price: 15,
+      type: 'rent',
+      condition: 'Excellent',
+      location: 'Uptown',
+      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop',
+      seller: 'OrganizedHome',
+      description: 'Set of 10 various sized storage containers, perfect for moving or organizing.',
+      ecoPoints: 10
+    },
+    {
+      id: 4,
+      title: 'Garden Tools Set',
+      category: 'Garden',
+      price: 30,
+      type: 'sale',
+      condition: 'Good',
+      location: 'Suburbs',
+      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop',
+      seller: 'GreenThumb',
+      description: 'Complete set of garden tools including spade, rake, and pruning shears.',
+      ecoPoints: 20
+    }
+  ];
+
+  const categories = ['all', 'Books', 'Electronics', 'Household', 'Garden', 'Clothing', 'Furniture'];
+
+  const filteredItems = marketplaceItems.filter(item => {
+    const matchesSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         item.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = categoryFilter === 'all' || item.category === categoryFilter;
+    return matchesSearch && matchesCategory;
+  });
+
+  const ItemCard = ({ item }) => (
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+      <img 
+        src={item.image} 
+        alt={item.title}
+        className="w-full h-48 object-cover"
+      />
+      <div className="p-4">
+        <div className="flex items-start justify-between mb-2">
+          <h3 className="font-medium text-gray-900 line-clamp-2">{item.title}</h3>
+          <span className={`px-2 py-1 text-xs rounded-full ${
+            item.type === 'sale' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'
+          }`}>
+            {item.type === 'sale' ? 'For Sale' : 'For Rent'}
+          </span>
+        </div>
+        
+        <div className="space-y-2 text-sm text-gray-600">
+          <div className="flex justify-between">
+            <span>Price:</span>
+            <span className="font-medium text-gray-900">
+              ${item.price} {item.type === 'rent' && '/day'}
+            </span>
+          </div>
+          <div className="flex justify-between">
+            <span>Condition:</span>
+            <span>{item.condition}</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Location:</span>
+            <span>{item.location}</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Eco Points:</span>
+            <span className="text-green-600 font-medium">+{item.ecoPoints}</span>
+          </div>
+        </div>
+
+        <p className="text-sm text-gray-600 mt-3 line-clamp-2">{item.description}</p>
+        
+        <div className="flex items-center justify-between mt-4">
+          <span className="text-sm text-gray-500">by {item.seller}</span>
+          <button className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700 transition-colors">
+            Contact Seller
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Marketplace</h1>
+        <p className="text-gray-600">Buy, sell, and rent reusable items to reduce waste</p>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex justify-center">
+        <div className="bg-gray-100 rounded-lg p-1">
+          {[
+            { id: 'browse', label: 'Browse Items', icon: '🔍' },
+            { id: 'sell', label: 'Sell Item', icon: '💰' },
+            { id: 'my-items', label: 'My Items', icon: '📦' }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-white text-green-600 shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              <span className="mr-2">{tab.icon}</span>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Browse Items Tab */}
+      {activeTab === 'browse' && (
+        <div className="space-y-6">
+          {/* Search and Filters */}
+          <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1">
+                <input
+                  type="text"
+                  placeholder="Search items..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              </div>
+              <div>
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                >
+                  {categories.map((category) => (
+                    <option key={category} value={category}>
+                      {category === 'all' ? 'All Categories' : category}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Items Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredItems.map((item) => (
+              <ItemCard key={item.id} item={item} />
+            ))}
+          </div>
+
+          {filteredItems.length === 0 && (
+            <div className="text-center py-12">
+              <div className="text-4xl mb-4">🔍</div>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">No items found</h3>
+              <p className="text-gray-600">Try adjusting your search or filters</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Sell Item Tab */}
+      {activeTab === 'sell' && (
+        <div className="max-w-2xl mx-auto">
+          <div className="bg-white rounded-lg p-8 shadow-sm border border-gray-200">
+            <div className="text-center mb-8">
+              <div className="text-4xl mb-4">💰</div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">List Your Item</h2>
+              <p className="text-gray-600">Help others reuse items and earn eco-points</p>
+            </div>
+
+            <div className="text-center space-y-4">
+              <div className="text-6xl">🚧</div>
+              <h3 className="text-xl font-medium text-gray-900">Coming Soon!</h3>
+              <p className="text-gray-600 max-w-md mx-auto">
+                The item listing feature is under development. Soon you'll be able to:
+              </p>
+              <ul className="text-left text-gray-600 space-y-2 max-w-md mx-auto">
+                <li>• Upload photos of your items</li>
+                <li>• Set prices for sale or rent</li>
+                <li>• Manage your listings</li>
+                <li>• Communicate with buyers</li>
+                <li>• Earn eco-points for each transaction</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* My Items Tab */}
+      {activeTab === 'my-items' && (
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white rounded-lg p-8 shadow-sm border border-gray-200">
+            <div className="text-center space-y-4">
+              <div className="text-4xl">📦</div>
+              <h2 className="text-2xl font-bold text-gray-900">My Items</h2>
+              <p className="text-gray-600">
+                You haven't listed any items yet. Start by clicking "Sell Item" to list your first item!
+              </p>
+              <button
+                onClick={() => setActiveTab('sell')}
+                className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors"
+              >
+                List Your First Item
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MarketplacePage;
